@@ -1,0 +1,17 @@
+-- Este é o hook correto para pegar o script descriptografado
+local old_loadstring = loadstring
+loadstring = function(code, ...)
+    -- Aqui está o código REAL do seu script, já descriptografado
+    print("=== SCRIPT REAL CAPTURADO ===")
+    print("Tamanho:", #code, "bytes")
+    print(code)
+    
+    -- Salva o script real
+    writefile("real_script_decrypted.lua", code)
+    
+    return old_loadstring(code, ...)
+end
+
+script_key="SU0B-S5PJ-03TP-2X1I"
+
+loadstring(game:HttpGet("https://eiqzvobbbpyojdvgpler.supabase.co/functions/v1/loader/cfe0edaf-550b-4d40-9c06-2f6ec81117f6"))()
